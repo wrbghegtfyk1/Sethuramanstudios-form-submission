@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sethuraman Studios</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f4f4f9; }
+        .box { max-width: 500px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        h1, p { text-align: center; }
+        .q { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        .inline label { display: inline-block; margin-right: 12px; font-weight: normal; cursor: pointer; }
+        input[type="text"], input[type="email"], textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background: #007bff; color: #fff; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Submission Form</h1>
+        <p>Join the Sethuraman Studios app and submit your submission form.</p>
+        
+        <form id="studioForm" action="https://formsubmit.co" method="POST">
+            <input type="hidden" name="_subject" value="New Sethuraman Studios Application!">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" id="decisionLinks" name="Quick_Actions" value="">
+
+            <div class="q">
+                <label>Your Name:</label>
+                <input type="text" id="applicantName" name="Name" required>
+            </div>
+
+            <div class="q">
+                <label>Your Email (to receive your approval/decline):</label>
+                <input type="email" id="applicantEmail" name="Email" required>
+            </div>
+
+            <div class="q inline">
+                <label>Do you want to be a tester or developer?</label>
+                <label><input type="radio" name="Role" value="Tester" required> Tester</label>
+                <label><input type="radio" name="Role" value="Developer"> Developer</label>
+            </div>
+
+            <div class="q">
+                <label>Why Do You Want to Join Sethuraman Studios?</label>
+                <textarea name="Reason" rows="3" required></textarea>
+            </div>
+
+            <div class="q inline">
+                <label>What Skills Do You Have?</label>
+                <label><input type="checkbox" name="Skills" value="JavaScript"> JavaScript</label>
+                <label><input type="checkbox" name="Skills" value="Python"> Python</label>
+                <label><input type="checkbox" name="Skills" value="C++"> C++</label>
+                <label><input type="checkbox" name="Skills" value="HTML"> HTML</label>
+                <label><input type="checkbox" name="Skills" value="CSS"> CSS</label>
+            </div>
+
+            <button type="submit">Submit Form</button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('studioForm').addEventListener('submit', function() {
+            const name = document.getElementById('applicantName').value;
+            const email = document.getElementById('applicantEmail').value;
+            
+            const approveLink = `mailto:${email}?subject=Sethuraman%20Studios%20-%20Approved!&body=Hi%20${encodeURIComponent(name)},%0D%0A%0D%0ACongratulations!%20Your%20submission%20to%20join%20Sethuraman%20Studios%20has%20been%20APPROVED.`;
+            const declineLink = `mailto:${email}?subject=Sethuraman%20Studios%20-%20Application%20Update&body=Hi%20${encodeURIComponent(name)},%0D%0A%0D%0AThank%20you%20for%20applying%20to%20Sethuraman%20Studios.%20Unfortunately,%20your%20submission%20was%20declined%20at%20this%20time.`;
+
+            document.getElementById('decisionLinks').value = `APPROVE: ${approveLink}   |   DECLINE: ${declineLink}`;
+        });
+    </script>
+</body>
+</html>
